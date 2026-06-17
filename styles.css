@@ -1,0 +1,241 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #000000;
+    --card-bg: #ffffff;
+    --font-hand: 'Caveat', cursive;
+    --font-sans: 'Nunito', sans-serif;
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --border-color: #ffffff;
+    --card-bg: #1e1e1e;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, .btn-outline {
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+}
+
+/* Cabecera */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* Botones */
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+}
+
+.btn-icon {
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Grid de Contactos */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjeta de contacto */
+.card {
+    background-color: var(--card-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: var(--font-hand);
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #ccc;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+}
+
+.card-body {
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+
+.fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Modal Simple */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal.hidden { display: none; }
+.modal-content {
+    background: var(--card-bg);
+    padding: 30px;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+input {
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    background: transparent;
+    color: var(--text-color);
+    border-radius: 5px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden; 
+}
+
+/* El panel desplegable de stickers */
+.stickers-dropdown {
+    position: absolute;
+    top: 110%; 
+    left: 0;
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.stickers-dropdown.hidden {
+    display: none;
+}
+
+/* Los íconos dentro del panel */
+.sticker-item {
+    font-size: 24px;
+    cursor: grab; 
+    color: var(--text-color);
+    transition: transform 0.2s;
+}
+
+.sticker-item:active {
+    cursor: grabbing;
+}
+
+.sticker-item:hover {
+    transform: scale(1.2);
+}
+
+.sticker-placed {
+    position: absolute;
+    font-size: 24px;
+    cursor: move;
+    color: var(--text-color);
+    z-index: 10;
+}
+
+/* --- Menú Desplegable para el Filtro --- */
+.dropdown-menu {
+    position: absolute;
+    top: 110%;
+    right: 0; 
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+    min-width: 150px;
+}
+
+.dropdown-menu.hidden {
+    display: none;
+}
+
+.menu-item {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: rgba(128, 128, 128, 0.2);
+}

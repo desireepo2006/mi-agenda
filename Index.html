@@ -8,16 +8,44 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
     <header class="header">
         <div class="logo-area">
-            <button id="theme-toggle" class="btn-icon">☀️</button>
+            <div id="theme-indicator" class="btn-icon">
+                <i class="ph ph-sun"></i> 
+            </div>
             <h1>Mi Agenda</h1>
         </div>
         <div class="controls">
-            <button class="btn-outline">Modo</button>
-            <button class="btn-outline">Stickers</button>
-            <button class="btn-outline btn-icon">Y</button>
-        </div>
+            <button id="modo-btn" class="btn-outline">Modo</button>
+            
+            <div style="position: relative;">
+                <button id="stickers-btn" class="btn-outline">Stickers</button>
+                
+                <div id="stickers-panel" class="stickers-dropdown hidden">
+                    <i class="ph-fill ph-star sticker-item" draggable="true"></i>
+                    <i class="ph-fill ph-heart sticker-item" draggable="true"></i>
+                    <i class="ph-fill ph-users sticker-item" draggable="true"></i>
+                    <i class="ph-fill ph-briefcase sticker-item" draggable="true"></i>
+                    <i class="ph-fill ph-graduation-cap sticker-item" draggable="true"></i>
+                    <i class="ph-fill ph-game-controller sticker-item" draggable="true"></i>
+                    <i class="ph-fill ph-warning-circle sticker-item" draggable="true"></i>
+                    <i class="ph-fill ph-currency-circle-dollar sticker-item" draggable="true"></i>
+                </div>
+            </div>
+            
+        <div style="position: relative;">
+            <button id="filter-btn" class="btn-outline btn-icon">
+                <i class="ph ph-funnel"></i>
+            </button>
+            
+            <div id="filter-panel" class="dropdown-menu hidden">
+                <button id="sort-az" class="menu-item">De la A - Z</button>
+                <button id="sort-recent" class="menu-item">Más recientes</button>
+                <button id="sort-default" class="menu-item">Orden original</button>
+            </div>
+        </div>        
     </header>
 
     <main>
@@ -42,6 +70,6 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

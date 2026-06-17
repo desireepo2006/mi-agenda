@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Agenda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-area">
+            <button id="theme-toggle" class="btn-icon">☀️</button>
+            <h1>Mi Agenda</h1>
+        </div>
+        <div class="controls">
+            <button class="btn-outline">Modo</button>
+            <button class="btn-outline">Stickers</button>
+            <button class="btn-outline btn-icon">Y</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="contact-list" class="grid-container">
+            </div>
+    </main>
+
+    <button id="add-btn" class="fab">+</button>
+
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Agregar Contacto</h2>
+            <form id="contact-form">
+                <input type="text" id="nombre" placeholder="Nombre" required>
+                <input type="text" id="apellido" placeholder="Apellido" required>
+                <input type="tel" id="telefono" placeholder="Teléfono" required>
+                <div class="modal-actions">
+                    <button type="button" id="close-modal" class="btn-outline">Cancelar</button>
+                    <button type="submit" class="btn-outline">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
